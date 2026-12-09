@@ -1,38 +1,34 @@
-import { formatoFecha, formatoFechaHora, formatoPrecio, noches } from "../../utils/formato";
+import { formatoCalorias, formatoDuracion, formatoSeries } from "../../utils/formato";
 
 // Pruebas unitarias de funciones puras: misma entrada, misma salida, sin dependencias externas
-describe("formatoPrecio", () => {
+describe("formatoDuracion", () => {
   test.each([
-    [289990, "$289.990"],
-    [1000000, "$1.000.000"],
-    [0, "$0"],
-  ])("formatea %i como %s", (monto, esperado) => {
-    expect(formatoPrecio(monto)).toBe(esperado);
+    [20, "20 min"],
+    [45, "45 min"],
+    [60, "1 h"],
+    [90, "1 h 30 min"],
+  ])("formatea %i minutos como %s", (minutos, esperado) => {
+    expect(formatoDuracion(minutos)).toBe(esperado);
   });
 });
 
-describe("noches", () => {
+describe("formatoCalorias", () => {
   test.each([
-    ["2027-01-10", "2027-01-15", 5],
-    ["2027-02-27", "2027-03-02", 3], // cruza fin de mes
-    ["2027-01-10", "2027-01-10", 0],
-  ])("de %s a %s son %i noches", (desde, hasta, esperado) => {
-    expect(noches(desde, hasta)).toBe(esperado);
+    [0, "0 kcal"],
+    [280, "280 kcal"],
+    [1200, "1.200 kcal"],
+  ])("formatea %i como %s", (kcal, esperado) => {
+    expect(formatoCalorias(kcal)).toBe(esperado);
   });
 });
 
-describe("fechas", () => {
-  // El estilo exacto ("15-01-2027" o "15 ene 2027") depende del motor de fechas; se verifica el contenido
-  it("formatoFecha muestra día, mes y año", () => {
-    expect(formatoFecha("2027-01-15")).toMatch(/15.*(01|ene).*2027/);
+describe("formatoSeries", () => {
+  it("muestra series por repeticiones", () => {
+    expect(formatoSeries({ series: 4, repeticiones: 8 })).toBe("4 × 8 repeticiones");
   });
 
-  it("formatoFecha no se corre un día por la zona horaria", () => {
-    // "2027-03-01" leído como UTC podría mostrarse como 28 de febrero en Chile
-    expect(formatoFecha("2027-03-01")).toMatch(/^1\b|^01\b/);
-  });
-
-  it("formatoFechaHora incluye la hora", () => {
-    expect(formatoFechaHora("2027-01-15T08:30:00")).toMatch(/15.*(01|ene).*2027.*8:30/);
+  it("con una sola repetición (cardio por tiempo) muestra solo las series", () => {
+    expect(formatoSeries({ series: 8, repeticiones: 1 })).toBe("8 series");
+    expect(formatoSeries({ series: 1, repeticiones: 1 })).toBe("1 serie");
   });
 });

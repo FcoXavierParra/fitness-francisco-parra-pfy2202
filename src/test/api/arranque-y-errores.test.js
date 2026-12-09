@@ -6,19 +6,19 @@ import { pedirJSON, ErrorApi } from "../../api/cliente";
 describe("errores que no son 404 ni 5xx", () => {
   it("un 400 del servidor se clasifica como 'desconocido' y usa el mensaje que trae el backend", async () => {
     servidor.use(
-      http.get("/api/destinos", () => HttpResponse.json({ mensaje: "Parámetro de fecha inválido" }, { status: 400 }))
+      http.get("/api/entrenamientos", () => HttpResponse.json({ mensaje: "Parámetro de fecha inválido" }, { status: 400 }))
     );
 
-    const error = await pedirJSON("/api/destinos").catch((e) => e);
+    const error = await pedirJSON("/api/entrenamientos").catch((e) => e);
     expect(error).toBeInstanceOf(ErrorApi);
     expect(error.tipo).toBe("desconocido");
     expect(error.message).toBe("Parámetro de fecha inválido");
   });
 
   it("un 400 sin cuerpo JSON usa un mensaje genérico", async () => {
-    servidor.use(http.get("/api/destinos", () => new HttpResponse("texto plano", { status: 400 })));
+    servidor.use(http.get("/api/entrenamientos", () => new HttpResponse("texto plano", { status: 400 })));
 
-    const error = await pedirJSON("/api/destinos").catch((e) => e);
+    const error = await pedirJSON("/api/entrenamientos").catch((e) => e);
     expect(error.tipo).toBe("desconocido");
     expect(error.message).toBe("La solicitud no pudo completarse.");
   });

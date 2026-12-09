@@ -27,10 +27,10 @@ describe("MensajeError", () => {
   });
 
   it("'no encontrado' muestra el mensaje del servidor y no ofrece reintentar", () => {
-    render(<MensajeError error={new ErrorApi("no-encontrado", 'No existe el destino "atlantida"')} />);
+    render(<MensajeError error={new ErrorApi("no-encontrado", 'No existe un entrenamiento "no-existe"')} />);
 
     expect(screen.getByRole("heading", { name: "No encontramos lo que buscas" })).toBeInTheDocument();
-    expect(screen.getByText('No existe el destino "atlantida"')).toBeInTheDocument();
+    expect(screen.getByText('No existe un entrenamiento "no-existe"')).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
   });
 
@@ -44,10 +44,10 @@ describe("MensajeError", () => {
   it("muestra las salidas alternativas que recibe como hijos", () => {
     render(
       <MensajeError error={new ErrorApi("red", "")} onReintentar={jest.fn()}>
-        <a href="/">Ver todos los destinos</a>
+        <a href="/">Ver todos los entrenamientos</a>
       </MensajeError>
     );
-    expect(screen.getByRole("link", { name: "Ver todos los destinos" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver todos los entrenamientos" })).toBeInTheDocument();
   });
 });
 

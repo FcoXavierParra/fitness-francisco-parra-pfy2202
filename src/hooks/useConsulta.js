@@ -24,7 +24,7 @@ export function useConsulta({ clave, pedir }) {
     const forzar = version > 0;
 
     // "vigente" evita aplicar una respuesta que llegó tarde: si el usuario ya cambió de
-    // destino o salió de la página, ese resultado se descarta
+    // entrenamiento o salió de la página, ese resultado se descarta
     let vigente = true;
     const alReintentar = (intento) => vigente && setEstado((e) => ({ ...e, intento }));
 

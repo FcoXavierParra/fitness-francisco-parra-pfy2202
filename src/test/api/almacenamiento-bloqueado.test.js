@@ -13,10 +13,10 @@ describe("caché con localStorage bloqueado desde el arranque", () => {
 
       expect(modulo.almacenamientoDisponible()).toBe(false);
 
-      const datos = [{ id: "cusco" }];
+      const datos = [{ id: "fuerza-tren-superior" }];
       const pedir = jest.fn().mockResolvedValue(datos);
-      await modulo.consultar("destinos", pedir);
-      expect(modulo.leerCache("destinos").datos).toBe(datos);
+      await modulo.consultar("entrenamientos", pedir);
+      expect(modulo.leerCache("entrenamientos").datos).toBe(datos);
     } finally {
       bloqueo.mockRestore();
     }

@@ -13,12 +13,12 @@ function Layout() {
       <header className="bg-marca text-white shadow">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <Link to="/" className="leading-tight">
-            <h1 className="text-xl font-bold sm:text-2xl">✈️ Viajes Rumbo Sur</h1>
-            <p className="text-sm opacity-90">Elige un destino y revisa vuelos y hoteles</p>
+            <h1 className="text-xl font-bold sm:text-2xl">💪 Mi plan de entrenamiento</h1>
+            <p className="text-sm opacity-90">Revisa tus entrenamientos, ejercicios y calorías estimadas</p>
           </Link>
           <nav aria-label="Navegación principal" className="flex gap-1">
             <NavLink to="/" end className={claseEnlace}>
-              Destinos
+              Entrenamientos
             </NavLink>
           </nav>
         </div>

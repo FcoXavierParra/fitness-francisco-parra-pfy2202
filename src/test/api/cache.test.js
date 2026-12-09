@@ -10,23 +10,23 @@ import {
 
 // Pruebas unitarias de la caché REST. "pedir" se reemplaza por una función simulada de Jest (jest.fn),
 // así se controla qué responde y se cuenta cuántas veces se llamó, sin pasar por la red.
-const destinos = [{ id: "cusco" }];
-const pedirOk = () => jest.fn().mockResolvedValue(destinos);
+const entrenamientos = [{ id: "fuerza-tren-superior" }];
+const pedirOk = () => jest.fn().mockResolvedValue(entrenamientos);
 
 describe("reutilización de respuestas", () => {
   it("una respuesta reciente se reutiliza sin volver a pedirla", async () => {
     const pedir = pedirOk();
-    await consultar("destinos", pedir);
-    const segunda = await consultar("destinos", pedir);
+    await consultar("entrenamientos", pedir);
+    const segunda = await consultar("entrenamientos", pedir);
 
-    expect(segunda).toBe(destinos);
+    expect(segunda).toBe(entrenamientos);
     expect(pedir).toHaveBeenCalledTimes(1);
     expect(obtenerEstadisticas()).toMatchObject({ peticiones: 1, desdeCache: 1 });
   });
 
   it("dos consultas simultáneas comparten una sola petición", async () => {
     const pedir = pedirOk();
-    const [a, b] = await Promise.all([consultar("destinos", pedir), consultar("destinos", pedir)]);
+    const [a, b] = await Promise.all([consultar("entrenamientos", pedir), consultar("entrenamientos", pedir)]);
 
     expect(a).toBe(b);
     expect(pedir).toHaveBeenCalledTimes(1);
@@ -35,8 +35,8 @@ describe("reutilización de respuestas", () => {
 
   it("forzar pide de nuevo aunque haya datos recientes", async () => {
     const pedir = pedirOk();
-    await consultar("destinos", pedir);
-    await consultar("destinos", pedir, { forzar: true });
+    await consultar("entrenamientos", pedir);
+    await consultar("entrenamientos", pedir, { forzar: true });
     expect(pedir).toHaveBeenCalledTimes(2);
   });
 
@@ -45,13 +45,13 @@ describe("reutilización de respuestas", () => {
     jest.useFakeTimers({ now: new Date("2027-01-01T10:00:00") });
     try {
       const pedir = pedirOk();
-      await consultar("destinos", pedir);
-      expect(leerCache("destinos").fresco).toBe(true);
+      await consultar("entrenamientos", pedir);
+      expect(leerCache("entrenamientos").fresco).toBe(true);
 
       jest.setSystemTime(Date.now() + VIGENCIA + 1);
-      expect(leerCache("destinos")).toEqual({ datos: destinos, fresco: false });
+      expect(leerCache("entrenamientos")).toEqual({ datos: entrenamientos, fresco: false });
 
-      await consultar("destinos", pedir);
+      await consultar("entrenamientos", pedir);
       expect(pedir).toHaveBeenCalledTimes(2);
     } finally {
       jest.useRealTimers();
@@ -61,26 +61,26 @@ describe("reutilización de respuestas", () => {
   it("entrega la función de reintento a la petición", async () => {
     const pedir = pedirOk();
     const alReintentar = jest.fn();
-    await consultar("destinos", pedir, { alReintentar });
+    await consultar("entrenamientos", pedir, { alReintentar });
     expect(pedir).toHaveBeenCalledWith({ alReintentar });
   });
 });
 
 describe("fallas", () => {
   it("una petición fallida no se guarda y la siguiente consulta vuelve a intentar", async () => {
-    const pedir = jest.fn().mockRejectedValueOnce(new Error("500")).mockResolvedValueOnce(destinos);
+    const pedir = jest.fn().mockRejectedValueOnce(new Error("500")).mockResolvedValueOnce(entrenamientos);
 
-    await expect(consultar("destinos", pedir)).rejects.toThrow("500");
-    expect(leerCache("destinos")).toBeNull();
+    await expect(consultar("entrenamientos", pedir)).rejects.toThrow("500");
+    expect(leerCache("entrenamientos")).toBeNull();
 
-    await expect(consultar("destinos", pedir)).resolves.toBe(destinos);
+    await expect(consultar("entrenamientos", pedir)).resolves.toBe(entrenamientos);
     expect(pedir).toHaveBeenCalledTimes(2);
   });
 
   it("vaciarCache borra las respuestas guardadas", async () => {
-    await consultar("destinos", pedirOk());
+    await consultar("entrenamientos", pedirOk());
     vaciarCache();
-    expect(leerCache("destinos")).toBeNull();
+    expect(leerCache("entrenamientos")).toBeNull();
   });
 });
 
@@ -88,7 +88,7 @@ describe("almacenamiento y suscripciones", () => {
   it("avisa a los suscriptores cuando cambian los contadores y deja de avisar al desuscribirse", async () => {
     const avisar = jest.fn();
     const desuscribir = suscribirEstadisticas(avisar);
-    await consultar("destinos", pedirOk());
+    await consultar("entrenamientos", pedirOk());
     expect(avisar).toHaveBeenCalled();
 
     avisar.mockClear();
@@ -104,29 +104,29 @@ describe("almacenamiento y suscripciones", () => {
     });
     try {
       expect(almacenamientoDisponible()).toBe(true);
-      await consultar("destinos", pedirOk());
+      await consultar("entrenamientos", pedirOk());
 
       expect(almacenamientoDisponible()).toBe(false);
-      expect(leerCache("destinos").datos).toBe(destinos); // la respuesta sigue disponible en memoria
+      expect(leerCache("entrenamientos").datos).toBe(entrenamientos); // la respuesta sigue disponible en memoria
     } finally {
       bloqueo.mockRestore();
     }
   });
 
   it("al cargar la página, lo guardado en una visita anterior aparece como vencido", () => {
-    localStorage.setItem("viajes-cache-api", JSON.stringify({ destinos: { datos: destinos, guardadoEn: Date.now() } }));
+    localStorage.setItem("fitness-cache-api", JSON.stringify({ entrenamientos: { datos: entrenamientos, guardadoEn: Date.now() } }));
     // isolateModules carga una copia nueva del módulo, como si se recargara la página
     jest.isolateModules(() => {
       const cache = require("../../api/cache");
-      expect(cache.leerCache("destinos")).toEqual({ datos: destinos, fresco: false });
+      expect(cache.leerCache("entrenamientos")).toEqual({ datos: entrenamientos, fresco: false });
     });
   });
 
   it("al cargar la página con datos guardados dañados, parte con la caché vacía", () => {
-    localStorage.setItem("viajes-cache-api", "{no es json");
+    localStorage.setItem("fitness-cache-api", "{no es json");
     jest.isolateModules(() => {
       const cache = require("../../api/cache");
-      expect(cache.leerCache("destinos")).toBeNull();
+      expect(cache.leerCache("entrenamientos")).toBeNull();
     });
   });
 });

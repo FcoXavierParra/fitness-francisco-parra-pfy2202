@@ -6,7 +6,7 @@
 // Además lleva un registro de peticiones que el panel de pruebas muestra en pantalla.
 
 export const VIGENCIA = 5 * 60 * 1000;
-const CLAVE_STORAGE = "viajes-cache-api";
+const CLAVE_STORAGE = "fitness-cache-api";
 
 let entradas = cargarGuardadas(); // clave -> { datos, guardadoEn }
 const enCurso = new Map(); // clave -> promesa de la petición en curso
@@ -20,8 +20,8 @@ const avisarCambios = () => suscriptores.forEach((avisar) => avisar());
 // La aplicación sigue funcionando, pero la interfaz avisa que los datos no se conservarán.
 function probarAlmacenamiento() {
   try {
-    localStorage.setItem("viajes-prueba", "1");
-    localStorage.removeItem("viajes-prueba");
+    localStorage.setItem("fitness-prueba", "1");
+    localStorage.removeItem("fitness-prueba");
     return true;
   } catch {
     return false;

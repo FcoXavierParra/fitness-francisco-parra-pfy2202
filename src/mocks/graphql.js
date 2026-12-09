@@ -1,43 +1,39 @@
 import { graphql, HttpResponse } from "msw";
-import { destinos, hoteles, vuelos } from "./datos";
+import { detalles, entrenamientos } from "./datos";
 import { simularEscenario } from "./falla";
 
-// API GraphQL simulada con MSW. Responde a la operación "DestinoOpciones" enviada por POST /graphql.
+// API GraphQL simulada con MSW. Responde a la operación "DetalleEntrenamiento" enviada por POST /graphql.
 // El esquema completo está en schema.graphql.
 //
-//   query DestinoOpciones($destinoId: ID!, $soloDisponibles: Boolean) {
-//     opcionesDestino(destinoId: $destinoId, soloDisponibles: $soloDisponibles) { vuelos hoteles }
+//   query DetalleEntrenamiento($id: ID!) {
+//     entrenamiento(id: $id) { id caloriasQuemadas ejercicios { nombre series repeticiones } }
 //   }
 //
-// Un destino inexistente responde HTTP 200 con "errors" (así lo define la especificación de GraphQL).
+// Un entrenamiento inexistente responde HTTP 200 con "errors" (así lo define la especificación de GraphQL).
 
 export const handlersGraphql = [
-  graphql.query("DestinoOpciones", async ({ variables }) => {
+  graphql.query("DetalleEntrenamiento", async ({ variables }) => {
     const falla = await simularEscenario();
     if (falla) return falla;
 
-    const { destinoId, soloDisponibles = false } = variables;
-    const destino = destinos.find((d) => d.id === destinoId);
-    if (!destino) {
+    const { id } = variables;
+    const general = entrenamientos.find((e) => e.id === id);
+    const detalle = detalles[id];
+    if (!general || !detalle) {
       return HttpResponse.json({
-        data: { opcionesDestino: null },
-        errors: [{ message: `No existe un destino con el código "${destinoId}"`, extensions: { code: "NOT_FOUND" } }],
+        data: { entrenamiento: null },
+        errors: [{ message: `No existe un entrenamiento con el código "${id}"`, extensions: { code: "NOT_FOUND" } }],
       });
     }
 
-    const misVuelos = vuelos
-      .filter((v) => v.destinoId === destinoId)
-      .filter((v) => !soloDisponibles || v.asientosDisponibles > 0)
-      .map(({ destinoId: _, ...v }) => ({ __typename: "Vuelo", ...v }));
-
-    const misHoteles = hoteles
-      .filter((h) => h.destinoId === destinoId)
-      .filter((h) => !soloDisponibles || h.habitacionesDisponibles > 0)
-      .map(({ destinoId: _, ...h }) => ({ __typename: "Hotel", ...h }));
-
     return HttpResponse.json({
       data: {
-        opcionesDestino: { __typename: "OpcionesDestino", destinoId, vuelos: misVuelos, hoteles: misHoteles },
+        entrenamiento: {
+          __typename: "Entrenamiento",
+          id,
+          caloriasQuemadas: detalle.caloriasQuemadas,
+          ejercicios: detalle.ejercicios.map((ejercicio) => ({ __typename: "Ejercicio", ...ejercicio })),
+        },
       },
     });
   }),

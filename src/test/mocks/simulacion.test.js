@@ -5,7 +5,7 @@ describe("escenarios del simulador", () => {
   it("cambia al escenario elegido y lo recuerda en la pestaña", () => {
     cambiarEscenario("error500");
     expect(obtenerEscenario()).toBe("error500");
-    expect(sessionStorage.getItem("viajes-escenario")).toBe("error500");
+    expect(sessionStorage.getItem("fitness-escenario")).toBe("error500");
   });
 
   it("ignora un escenario que no existe", () => {
@@ -53,12 +53,12 @@ describe("escenario guardado al abrir la página", () => {
   };
 
   it("retoma el escenario que se había elegido", () => {
-    sessionStorage.setItem("viajes-escenario", "lento");
+    sessionStorage.setItem("fitness-escenario", "lento");
     expect(cargarModulo().obtenerEscenario()).toBe("lento");
   });
 
   it("con un valor guardado inválido vuelve a 'normal'", () => {
-    sessionStorage.setItem("viajes-escenario", "cualquier-cosa");
+    sessionStorage.setItem("fitness-escenario", "cualquier-cosa");
     expect(cargarModulo().obtenerEscenario()).toBe("normal");
   });
 

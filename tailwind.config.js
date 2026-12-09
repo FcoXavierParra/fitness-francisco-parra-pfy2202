@@ -4,7 +4,7 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      // Colores propios de la agencia, disponibles como bg-marca, text-marca-oscuro, etc.
+      // Colores propios de la aplicación, disponibles como bg-marca, text-marca-oscuro, etc.
       colors: {
         marca: {
           DEFAULT: "#1b7f3b",

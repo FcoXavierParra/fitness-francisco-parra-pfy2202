@@ -20,14 +20,14 @@ describe("Boton", () => {
   it("con 'to' es un enlace de React Router con la variante elegida", () => {
     render(
       <MemoryRouter>
-        <Boton to="/destinos/cusco" variante="secundario" className="w-full">
-          Ver destino
+        <Boton to="/entrenamientos/fuerza-tren-superior" variante="secundario" className="w-full">
+          Ver entrenamiento
         </Boton>
       </MemoryRouter>
     );
 
-    const enlace = screen.getByRole("link", { name: "Ver destino" });
-    expect(enlace).toHaveAttribute("href", "/destinos/cusco");
+    const enlace = screen.getByRole("link", { name: "Ver entrenamiento" });
+    expect(enlace).toHaveAttribute("href", "/entrenamientos/fuerza-tren-superior");
     expect(enlace).toHaveClass("btn-secundario", "w-full");
   });
 });
@@ -35,9 +35,9 @@ describe("Boton", () => {
 describe("Aviso", () => {
   it("muestra el contenido y, si recibe onCerrar, un botón para cerrarlo", async () => {
     const onCerrar = jest.fn();
-    render(<Aviso onCerrar={onCerrar}>Destino guardado</Aviso>);
+    render(<Aviso onCerrar={onCerrar}>Entrenamiento guardado</Aviso>);
 
-    expect(screen.getByRole("status")).toHaveTextContent("Destino guardado");
+    expect(screen.getByRole("status")).toHaveTextContent("Entrenamiento guardado");
     await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
     expect(onCerrar).toHaveBeenCalledTimes(1);
   });

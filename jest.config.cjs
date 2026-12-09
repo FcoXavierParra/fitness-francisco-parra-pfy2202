@@ -25,6 +25,6 @@ module.exports = {
   maxWorkers: 2,
   // S7 exige al menos 60 % en sentencias, funciones y líneas: si no se alcanza, npm test falla
   coverageThreshold: {
-    global: { statements: 60, functions: 60, lines: 60 },
+    global: { statements: 90, functions: 90, lines: 90 },
   },
 };

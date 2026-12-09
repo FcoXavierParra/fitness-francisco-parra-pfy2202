@@ -5,7 +5,7 @@
 Cypress.Commands.add("visitarConEscenario", (ruta = "/", escenario = "normal") => {
   cy.visit(ruta, {
     onBeforeLoad(ventana) {
-      ventana.sessionStorage.setItem("viajes-escenario", escenario);
+      ventana.sessionStorage.setItem("fitness-escenario", escenario);
     },
   });
 });

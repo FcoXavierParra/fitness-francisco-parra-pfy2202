@@ -1,13 +1,13 @@
 import { graphql, http, HttpResponse } from "msw";
 import { servidor } from "../setup";
 import { clienteGraphQL, esReintentable, fetchConTiempoMaximo } from "../../api/graphql/apolloClient";
-import { DESTINO_OPCIONES } from "../../api/graphql/consultas";
+import { DETALLE_ENTRENAMIENTO } from "../../api/graphql/consultas";
 import { ServerError } from "@apollo/client/errors";
 
 // Pruebas de las reglas del cliente GraphQL (src/api/graphql/apolloClient.js):
 // qué fallas se reintentan y cómo se cancela una petición.
-const consultarSinCache = (destinoId) =>
-  clienteGraphQL.query({ query: DESTINO_OPCIONES, variables: { destinoId }, fetchPolicy: "no-cache" });
+const consultarSinCache = (id) =>
+  clienteGraphQL.query({ query: DETALLE_ENTRENAMIENTO, variables: { id }, fetchPolicy: "no-cache" });
 
 describe("esReintentable: qué fallas se vuelven a pedir", () => {
   it("un 500 del servidor sí se reintenta", () => {
@@ -30,8 +30,8 @@ describe("esReintentable: qué fallas se vuelven a pedir", () => {
   });
 
   it("un error GraphQL (HTTP 200 con 'errors') no se reintenta", async () => {
-    // Destino inexistente: el servidor responde errores GraphQL con código NOT_FOUND
-    const error = await consultarSinCache("atlantida").catch((e) => e);
+    // Entrenamiento inexistente: el servidor responde errores GraphQL con código NOT_FOUND
+    const error = await consultarSinCache("no-existe").catch((e) => e);
     expect(esReintentable(error)).toBe(false);
   });
 });
@@ -46,7 +46,7 @@ describe("reintentos del cliente GraphQL", () => {
       })
     );
 
-    const error = await consultarSinCache("cusco").catch((e) => e);
+    const error = await consultarSinCache("fuerza-tren-superior").catch((e) => e);
     expect(ServerError.is(error)).toBe(true);
     expect(error.statusCode).toBe(400);
     expect(peticiones).toBe(1);
@@ -55,13 +55,13 @@ describe("reintentos del cliente GraphQL", () => {
   it("un 500 se reintenta hasta agotar los intentos", async () => {
     let peticiones = 0;
     servidor.use(
-      graphql.query("DestinoOpciones", () => {
+      graphql.query("DetalleEntrenamiento", () => {
         peticiones += 1;
         return new HttpResponse(null, { status: 500 });
       })
     );
 
-    await consultarSinCache("cusco").catch(() => {});
+    await consultarSinCache("fuerza-tren-superior").catch(() => {});
     expect(peticiones).toBe(3); // 1 intento + 2 reintentos (REINTENTOS)
   });
 });

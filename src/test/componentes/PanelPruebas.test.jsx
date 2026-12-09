@@ -39,9 +39,9 @@ describe("PanelPruebas", () => {
     await abrirPanel();
 
     await act(async () => {
-      const pedir = () => Promise.resolve(["Cusco"]);
-      await consultar("destinos", pedir); // va al servidor
-      await consultar("destinos", pedir); // sale de la caché
+      const pedir = () => Promise.resolve(["Tren superior básico"]);
+      await consultar("entrenamientos", pedir); // va al servidor
+      await consultar("entrenamientos", pedir); // sale de la caché
     });
 
     const contador = (etiqueta) => screen.getByText(etiqueta).nextSibling.textContent;
@@ -51,12 +51,12 @@ describe("PanelPruebas", () => {
   });
 
   it("'Vaciar caché' borra las respuestas guardadas", async () => {
-    await consultar("destinos", () => Promise.resolve(["Cusco"]));
+    await consultar("entrenamientos", () => Promise.resolve(["Tren superior básico"]));
     render(<PanelPruebas />);
     await abrirPanel();
 
     await userEvent.click(screen.getByRole("button", { name: "Vaciar caché" }));
-    expect(leerCache("destinos")).toBeNull();
+    expect(leerCache("entrenamientos")).toBeNull();
   });
 });
 
@@ -72,7 +72,7 @@ describe("AvisoAlmacenamiento", () => {
     });
     try {
       render(<AvisoAlmacenamiento />);
-      await act(() => consultar("destinos", () => Promise.resolve(["Cusco"])));
+      await act(() => consultar("entrenamientos", () => Promise.resolve(["Tren superior básico"])));
       expect(screen.getByRole("status")).toHaveTextContent("Tu navegador no permite guardar datos de este sitio.");
     } finally {
       bloqueo.mockRestore();

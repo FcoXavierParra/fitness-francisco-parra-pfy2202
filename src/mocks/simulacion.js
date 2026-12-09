@@ -9,7 +9,7 @@ export const ESCENARIOS = {
   sinConexion: { nombre: "Sin conexión", descripcion: "Las peticiones fallan como si no hubiera red." },
 };
 
-const CLAVE = "viajes-escenario";
+const CLAVE = "fitness-escenario";
 
 // Demora de cada respuesta en milisegundos (las pruebas automatizadas la acortan)
 export const demoras = { normal: 600, lento: 3000 };

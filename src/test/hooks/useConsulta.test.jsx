@@ -18,18 +18,18 @@ function respuestaPendiente() {
 
 describe("useConsulta", () => {
   it("pasa de 'cargando' a mostrar los datos", async () => {
-    const pedir = jest.fn().mockResolvedValue(["Cusco"]);
-    const { result } = renderHook(() => useConsulta({ clave: "destinos", pedir }));
+    const pedir = jest.fn().mockResolvedValue(["Tren superior básico"]);
+    const { result } = renderHook(() => useConsulta({ clave: "entrenamientos", pedir }));
 
     expect(result.current).toMatchObject({ cargando: true, datos: null, error: null });
     await waitFor(() => expect(result.current.cargando).toBe(false));
-    expect(result.current.datos).toEqual(["Cusco"]);
+    expect(result.current.datos).toEqual(["Tren superior básico"]);
   });
 
   it("si la petición falla, expone el error y deja de cargar", async () => {
     const error = new ErrorApi("servidor", "Falla 500", 500);
     const pedir = jest.fn().mockRejectedValue(error);
-    const { result } = renderHook(() => useConsulta({ clave: "destinos", pedir }));
+    const { result } = renderHook(() => useConsulta({ clave: "entrenamientos", pedir }));
 
     await waitFor(() => expect(result.current.error).toBe(error));
     expect(result.current).toMatchObject({ cargando: false, datos: null });
@@ -39,13 +39,13 @@ describe("useConsulta", () => {
     const pedir = jest
       .fn()
       .mockRejectedValueOnce(new ErrorApi("red", "Sin conexión"))
-      .mockResolvedValueOnce(["Cusco"]);
-    const { result } = renderHook(() => useConsulta({ clave: "destinos", pedir }));
+      .mockResolvedValueOnce(["Tren superior básico"]);
+    const { result } = renderHook(() => useConsulta({ clave: "entrenamientos", pedir }));
     await waitFor(() => expect(result.current.error?.tipo).toBe("red"));
 
     act(() => result.current.reintentar());
 
-    await waitFor(() => expect(result.current.datos).toEqual(["Cusco"]));
+    await waitFor(() => expect(result.current.datos).toEqual(["Tren superior básico"]));
     expect(result.current.error).toBeNull();
     expect(pedir).toHaveBeenCalledTimes(2);
   });
@@ -56,34 +56,34 @@ describe("useConsulta", () => {
       alReintentar(2); // el cliente avisa que va en el segundo intento
       return promesa;
     });
-    const { result } = renderHook(() => useConsulta({ clave: "destinos", pedir }));
+    const { result } = renderHook(() => useConsulta({ clave: "entrenamientos", pedir }));
 
     await waitFor(() => expect(result.current.intento).toBe(2));
-    await act(async () => resolver(["Cusco"]));
-    expect(result.current).toMatchObject({ intento: 1, datos: ["Cusco"] });
+    await act(async () => resolver(["Tren superior básico"]));
+    expect(result.current).toMatchObject({ intento: 1, datos: ["Tren superior básico"] });
   });
 
   it("con datos recientes en caché no muestra 'cargando' ni vuelve a pedir", async () => {
-    await consultar("destinos", () => Promise.resolve(["Cusco"]));
+    await consultar("entrenamientos", () => Promise.resolve(["Tren superior básico"]));
     const pedir = jest.fn();
-    const { result } = renderHook(() => useConsulta({ clave: "destinos", pedir }));
+    const { result } = renderHook(() => useConsulta({ clave: "entrenamientos", pedir }));
 
-    expect(result.current).toMatchObject({ cargando: false, datos: ["Cusco"] });
+    expect(result.current).toMatchObject({ cargando: false, datos: ["Tren superior básico"] });
     expect(pedir).not.toHaveBeenCalled();
   });
 
   it("reintentar con datos en pantalla los conserva y marca 'actualizando'", async () => {
-    await consultar("destinos", () => Promise.resolve(["Cusco"]));
+    await consultar("entrenamientos", () => Promise.resolve(["Tren superior básico"]));
     const { promesa, resolver } = respuestaPendiente();
     const pedir = jest.fn(() => promesa);
-    const { result } = renderHook(() => useConsulta({ clave: "destinos", pedir }));
+    const { result } = renderHook(() => useConsulta({ clave: "entrenamientos", pedir }));
 
     act(() => result.current.reintentar());
 
     await waitFor(() => expect(result.current.actualizando).toBe(true));
-    expect(result.current.datos).toEqual(["Cusco"]);
-    await act(async () => resolver(["Cusco", "Bariloche"]));
-    expect(result.current).toMatchObject({ actualizando: false, datos: ["Cusco", "Bariloche"] });
+    expect(result.current.datos).toEqual(["Tren superior básico"]);
+    await act(async () => resolver(["Tren superior básico", "Cardio continuo suave"]));
+    expect(result.current).toMatchObject({ actualizando: false, datos: ["Tren superior básico", "Cardio continuo suave"] });
   });
 
   it("descarta una respuesta que llega tarde cuando ya se cambió de consulta", async () => {
@@ -92,9 +92,9 @@ describe("useConsulta", () => {
     const pedirB = jest.fn().mockResolvedValue("datos de B");
 
     const { result, rerender } = renderHook(({ consulta }) => useConsulta(consulta), {
-      initialProps: { consulta: { clave: "destino:a", pedir: pedirA } },
+      initialProps: { consulta: { clave: "entrenamiento:a", pedir: pedirA } },
     });
-    rerender({ consulta: { clave: "destino:b", pedir: pedirB } });
+    rerender({ consulta: { clave: "entrenamiento:b", pedir: pedirB } });
     await waitFor(() => expect(result.current.datos).toBe("datos de B"));
 
     // La respuesta de A llega después: no debe reemplazar los datos de B

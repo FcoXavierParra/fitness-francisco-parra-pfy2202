@@ -11,11 +11,11 @@ describe("traducirErrorGraphQL", () => {
 
   it("un error GraphQL con código NOT_FOUND se traduce a 'no-encontrado' con el mensaje del servidor", () => {
     const error = new CombinedGraphQLErrors({
-      errors: [{ message: 'No existe el destino "atlantida"', extensions: { code: "NOT_FOUND" } }],
+      errors: [{ message: 'No existe un entrenamiento "no-existe"', extensions: { code: "NOT_FOUND" } }],
     });
     expect(traducirErrorGraphQL(error)).toMatchObject({
       tipo: "no-encontrado",
-      message: 'No existe el destino "atlantida"',
+      message: 'No existe un entrenamiento "no-existe"',
       reintentable: false,
     });
   });

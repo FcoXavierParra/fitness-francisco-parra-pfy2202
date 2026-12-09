@@ -6,7 +6,7 @@ import { REINTENTOS } from "../api/cliente";
 const TEXTOS = {
   red: {
     titulo: "Sin conexión con el servidor",
-    detalle: "No pudimos comunicarnos con la agencia. Revisa tu conexión a internet e inténtalo de nuevo.",
+    detalle: "No pudimos comunicarnos con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.",
   },
   servidor: {
     titulo: "El servidor no está disponible",

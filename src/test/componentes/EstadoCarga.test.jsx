@@ -4,18 +4,18 @@ import EstadoCarga from "../../components/EstadoCarga";
 // Pruebas unitarias del indicador de carga
 describe("EstadoCarga", () => {
   it("anuncia la carga con el texto recibido", () => {
-    render(<EstadoCarga texto="Cargando destinos..." />);
+    render(<EstadoCarga texto="Cargando entrenamientos..." />);
 
     const estado = screen.getByRole("status");
     expect(estado).toHaveAttribute("aria-busy", "true");
-    expect(estado).toHaveTextContent("Cargando destinos...");
+    expect(estado).toHaveTextContent("Cargando entrenamientos...");
   });
 
   it("durante un reintento automático indica qué intento va", () => {
-    render(<EstadoCarga texto="Cargando destinos..." intento={2} />);
+    render(<EstadoCarga texto="Cargando entrenamientos..." intento={2} />);
 
     expect(screen.getByRole("status")).toHaveTextContent("Reintentando (intento 2 de 3)");
-    expect(screen.queryByText("Cargando destinos...")).not.toBeInTheDocument();
+    expect(screen.queryByText("Cargando entrenamientos...")).not.toBeInTheDocument();
   });
 
   test.each([
