@@ -1,0 +1,61 @@
+
+> fitness-pfy2202-s8@1.0.0 test
+> jest --coverage
+
+---------------------------|---------|----------|---------|---------|-------------------
+File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------|---------|----------|---------|---------|-------------------
+All files                  |   98.67 |    91.97 |      96 |   98.81 |                   
+ src                       |       0 |      100 |       0 |       0 |                   
+  App.jsx                  |       0 |      100 |       0 |       0 | 5                 
+ src/api                   |     100 |    97.14 |     100 |     100 |                   
+  cache.js                 |     100 |      100 |     100 |     100 |                   
+  cliente.js               |     100 |    95.23 |     100 |     100 | 58                
+ src/api/graphql           |     100 |      100 |     100 |     100 |                   
+  apolloClient.js          |     100 |      100 |     100 |     100 |                   
+  consultas.js             |     100 |      100 |     100 |     100 |                   
+  errores.js               |     100 |      100 |     100 |     100 |                   
+ src/api/rest              |     100 |      100 |     100 |     100 |                   
+  entrenamientos.js        |     100 |      100 |     100 |     100 |                   
+ src/components            |     100 |      100 |     100 |     100 |                   
+  AvisoAlmacenamiento.jsx  |     100 |      100 |     100 |     100 |                   
+  EstadoCarga.jsx          |     100 |      100 |     100 |     100 |                   
+  MensajeError.jsx         |     100 |      100 |     100 |     100 |                   
+  PanelPruebas.jsx         |     100 |      100 |     100 |     100 |                   
+  PantallaFalloMock.jsx    |     100 |      100 |     100 |     100 |                   
+  TarjetaEntrenamiento.jsx |     100 |      100 |     100 |     100 |                   
+ src/components/ui         |     100 |      100 |     100 |     100 |                   
+  Aviso.jsx                |     100 |      100 |     100 |     100 |                   
+  Boton.jsx                |     100 |      100 |     100 |     100 |                   
+ src/hooks                 |     100 |      100 |     100 |     100 |                   
+  useConsulta.js           |     100 |      100 |     100 |     100 |                   
+ src/layouts               |     100 |      100 |     100 |     100 |                   
+  Layout.jsx               |     100 |      100 |     100 |     100 |                   
+ src/mocks                 |     100 |       92 |     100 |     100 |                   
+  datos.js                 |     100 |      100 |     100 |     100 |                   
+  falla.js                 |     100 |    77.77 |     100 |     100 | 8,11              
+  graphql.js               |     100 |      100 |     100 |     100 |                   
+  handlers.js              |     100 |      100 |     100 |     100 |                   
+  simulacion.js            |     100 |      100 |     100 |     100 |                   
+ src/pages                 |   94.44 |       76 |   85.71 |   93.75 |                   
+  Entrenamiento.jsx        |   95.65 |    68.18 |   83.33 |   95.23 | 78                
+  Inicio.jsx               |     100 |    82.14 |     100 |     100 | 34,38-59,66       
+  NoEncontrado.jsx         |       0 |      100 |       0 |       0 | 5                 
+ src/routes                |   85.71 |      100 |      75 |     100 |                   
+  AppRoutes.jsx            |   85.71 |      100 |      75 |     100 |                   
+ src/utils                 |     100 |      100 |     100 |     100 |                   
+  formato.js               |     100 |      100 |     100 |     100 |                   
+---------------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.67% ( 297/301 )
+Branches     : 91.97% ( 172/187 )
+Functions    : 96% ( 96/100 )
+Lines        : 98.81% ( 251/254 )
+================================================================================
+
+Test Suites: 18 passed, 18 total
+Tests:       103 passed, 103 total
+Snapshots:   0 total
+Time:        14.147 s
+Ran all test suites.

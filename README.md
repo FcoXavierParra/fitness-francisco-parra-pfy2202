@@ -28,6 +28,13 @@ Sin errores ni advertencias.
 
 El umbral de 90 % está en [jest.config.cjs](jest.config.cjs): si una métrica baja, `npm test` falla.
 
+**Evidencia de cobertura** (salida original de Jest, sin editar):
+- Salida de `npm test`: [docs/evidencias/cobertura/salida-npm-test.txt](docs/evidencias/cobertura/salida-npm-test.txt)
+- Informe HTML: [docs/evidencias/cobertura/informe/index.html](docs/evidencias/cobertura/informe/index.html)
+- Versión publicada en el sitio: [cobertura](https://fcoxavierparra.github.io/fitness-francisco-parra-pfy2202/cobertura/index.html)
+
+La evidencia se generó con `npm test` sobre el código de este repositorio. Si cambian las pruebas, regenerarla con `npm test > docs/evidencias/cobertura/salida-npm-test.txt` y copiar `coverage/` a `docs/evidencias/cobertura/informe/`.
+
 ### Cypress (`npm run e2e`)
 
 5 pruebas E2E, todas aprobadas. Cada una simula acciones de un visitante en la aplicación real:
@@ -104,7 +111,7 @@ Los hallazgos de las pruebas se registran en [docs/hallazgos.md](docs/hallazgos.
 - **Filtro en la URL:** la categoría viaja en `?categoria=`, así que se comparte y se conserva al volver desde una ficha.
 - **ESLint 9 con configuración plana:** la configuración vive en `eslint.config.js`, que es la forma recomendada en ESLint 9. La guía de la semana muestra `eslintConfig` dentro de `package.json`, pero no es un requisito de la pauta.
 - **Jest no ejecuta las E2E:** `testMatch` solo incluye `src/test/`, así que `cypress/` queda fuera de `npm test`.
-- **CI:** el workflow de GitHub Actions de S6 y S7 se conserva para publicar el sitio en GitHub Pages. Las E2E no se agregaron a CI.
+- **CI:** [ci.yml](.github/workflows/ci.yml) ejecuta lint y las 5 pruebas E2E en cada push a `main` y en cada pull request; si una E2E falla, sube las capturas como artefacto. [deploy.yml](.github/workflows/deploy.yml) ejecuta `npm test`, construye el sitio y lo publica en GitHub Pages.
 
 ## Origen
 
